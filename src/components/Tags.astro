@@ -5,17 +5,23 @@ interface Props {
 }
 
 const { tags = [], prefix = "/tag" } = Astro.props;
+
+const url = new URL(prefix, Astro.url.origin);
 ---
 
 <ul class="flex gap-2 list-none" aria-label="Tags">
-  {tags.map((tag) => (
-    <li>
-      <a
-        href={`${prefix}/${tag.slug}`}
-        class="inline-block max-w-full overflow-hidden px-2 py-1 rounded-full bg-white dark:bg-slate-700 shadow-sm ring ring-gray-200 dark:ring-gray-600 text-sm font-medium text-gray-600 dark:text-gray-300 text-ellipsis hover:underline hover:shadow-md"
-      >
-        {tag.label}
-      </a>
-    </li>
-  ))}
+  {tags.map((tag) => {
+    const href = new URL(url);
+    href.searchParams.set("tag", tag.slug);
+    return (
+      <li>
+        <a
+          href={href}
+          class="inline-block max-w-full overflow-hidden px-2 py-1 rounded-full bg-white dark:bg-slate-700 shadow-sm ring ring-gray-200 dark:ring-gray-600 text-sm font-medium text-gray-600 dark:text-gray-300 text-ellipsis hover:underline hover:shadow-md"
+        >
+          {tag.label}
+        </a>
+      </li>
+    );
+  })}
 </ul>

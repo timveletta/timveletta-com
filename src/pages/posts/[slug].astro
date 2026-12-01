@@ -145,7 +145,7 @@ const hasHeadings = (post.data.content ?? []).some(
           {post.data.excerpt}
         </p>
       )}
-      <Tags tags={tags} />
+      <Tags tags={tags} prefix="/posts" />
     </header>
 
     {post.data.featured_image && (

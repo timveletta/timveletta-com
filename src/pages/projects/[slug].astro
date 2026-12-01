@@ -99,7 +99,7 @@ const tags = project.data.terms?.project_tags ?? [];
           {project.data.excerpt}
         </p>
       )}
-      <Tags tags={tags} />
+      <Tags tags={tags} prefix="/projects" />
     </header>
 
     {project.data.featured_image && (

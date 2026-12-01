@@ -1,27 +1,45 @@
 ---
-import { getEmDashCollection } from "emdash";
+import { getEmDashCollection, getTaxonomyTerms } from "emdash";
 import Base from "../../layouts/Base.astro";
 import SectionHeader from "../../components/SectionHeader.astro";
 import ProjectCard from "../../components/ProjectCard.astro";
+import type { CollectionFilter } from "emdash";
+
+let title = "Things I've Built";
+const collectionFilter: CollectionFilter = {
+  orderBy: {
+    published_at: "desc",
+  },
+};
+
+const queryTagFilter = Astro.url.searchParams.get("tag");
+if (queryTagFilter !== null) {
+  const termsResult = await getTaxonomyTerms("project_tag", {
+    includeCounts: false,
+  });
+
+  const term = termsResult.find((item) => item.slug === queryTagFilter);
+
+  if (term !== undefined) {
+    collectionFilter.where = { project_tag: term.slug };
+    title = `Things I've Build tagged "${term.label}"`;
+  }
+}
 
 const {
   entries: projects,
   cacheHint,
   error,
-} = await getEmDashCollection("projects", {
-  orderBy: {
-    published_at: "desc",
-  },
-});
+} = await getEmDashCollection("projects", collectionFilter);
 
 if (error) return new Response("Unable to load projects", { status: 500 });
 
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 ---
 
-<Base title="Things I've Built">
+<Base title={title}>
   <header aria-labelledby="all-projects" class="mt-12">
-    <SectionHeader id="all-projects" label="Things I've Built" />
+    <SectionHeader id="all-projects" label={title} />
   </header>
 
   <section class="container mx-auto px-4 py-12">

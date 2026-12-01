@@ -8,14 +8,20 @@ interface Props {
   hasMore?: boolean;
 }
 
-const { basePath, currentPage, hasMore } = Astro.props;
+const { currentPage, hasMore } = Astro.props;
+
+const previousPageUrl = new URL(Astro.url);
+previousPageUrl.searchParams.set("currentPage", String(currentPage - 1));
+
+const nextPageUrl = new URL(Astro.url);
+nextPageUrl.searchParams.set("currentPage", String(currentPage + 1));
 ---
 
 <nav aria-label="Pagination" class="flex justify-between">
   <div>
     {currentPage > 1 && (
       <a
-        href={`${basePath}/${currentPage - 1}`}
+        href={previousPageUrl}
         class="text-gray-900 dark:text-gray-100 font-semibold hover:text-primaryAA flex items-center"
       >
         <ArrowLeftIcon className="size-4 mr-2" />
@@ -26,7 +32,7 @@ const { basePath, currentPage, hasMore } = Astro.props;
   <div>
     {hasMore && (
       <a
-        href={`${basePath}/${currentPage + 1}`}
+        href={nextPageUrl}
         class="text-gray-900 dark:text-gray-100 font-semibold hover:text-primaryAA flex items-center"
       >
         Next page

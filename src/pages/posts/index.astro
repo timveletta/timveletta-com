@@ -1,0 +1,88 @@
+---
+import {
+  getEmDashCollection,
+  getTermsForEntries,
+  getTaxonomyTerms,
+} from "emdash";
+import Base from "../../layouts/Base.astro";
+import PostCard from "../../components/PostCard.astro";
+import Pagination from "../../components/Pagination.astro";
+import SectionHeader from "../../components/SectionHeader.astro";
+import type { CollectionFilter } from "emdash";
+
+const POSTS_PER_PAGE = 6;
+
+let title = "All Blog Posts";
+const collectionFilter: CollectionFilter = {
+  orderBy: { published_at: "desc" },
+  limit: POSTS_PER_PAGE,
+};
+
+const queryCurrentPage = Number(
+  Astro.url.searchParams.get("currentPage") ?? "1",
+);
+if (!Number.isInteger(queryCurrentPage) || queryCurrentPage < 1) {
+  Astro.rewrite("/404");
+}
+collectionFilter.offset = (queryCurrentPage - 1) * POSTS_PER_PAGE;
+
+const queryTagFilter = Astro.url.searchParams.get("tag");
+if (queryTagFilter !== null) {
+  const termsResult = await getTaxonomyTerms("tag", {
+    includeCounts: false,
+  });
+
+  const term = termsResult.find((item) => item.slug === queryTagFilter);
+
+  if (term !== undefined) {
+    collectionFilter.where = { tag: term.slug };
+    title = `Posts tagged "${term.label}"`;
+  }
+}
+
+const {
+  entries: posts,
+  cacheHint,
+  hasMore,
+  error,
+} = await getEmDashCollection("posts", collectionFilter);
+
+if (error) return new Response("Unable to load posts", { status: 500 });
+
+if (Astro.cache?.enabled) {
+  Astro.cache.set(cacheHint);
+}
+
+// Single batched query for tags across all posts, instead of one
+// getEntryTerms() call per post (which would be N round-trips).
+// Bylines are already hydrated on entry.data.bylines.
+const tagsByEntry = await getTermsForEntries(
+  "posts",
+  posts.map((p) => p.data.id),
+  "tag",
+);
+
+const postsWithTags = posts.map((post) => ({
+  post,
+  tags: tagsByEntry.get(post.data.id) ?? [],
+}));
+---
+
+<Base title={title} description="Browse all blog posts">
+  <header aria-labelledby="all-blog-posts" class="mt-12">
+    <SectionHeader id="all-blog-posts" label={title} />
+  </header>
+
+  <section class="container mx-auto px-4 py-12">
+    <div class="grid md:grid-cols-3 grid-cols-1 gap-6 mb-6">
+      {postsWithTags.map(({ post, tags }) => (
+        <PostCard post={post} tags={tags} />
+      ))}
+    </div>
+    <Pagination
+      basePath="/posts/page"
+      currentPage={queryCurrentPage}
+      hasMore={hasMore}
+    />
+  </section>
+</Base>

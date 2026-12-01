@@ -64,7 +64,7 @@ const bylines = post.data.bylines ?? [];
     </a>
     {(bylines.length > 0 || tags.length > 0) && (
       <div class="flex flex-col justify-between gap-3 mt-auto px-3 py-2">
-        <Tags tags={tags} />
+        <Tags tags={tags} prefix="/posts" />
       </div>
     )}
   </div>
