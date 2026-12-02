@@ -1,0 +1,52 @@
+---
+/**
+ * EmDash Portable Text `code` block → Astro's built-in Shiki <Code>.
+ * EmDash's default renderer only emits language-* classes with no highlighting.
+ */
+import { Code } from "astro:components";
+import type { ComponentProps } from "astro/types";
+
+export interface Props {
+  node: {
+    _type: "code";
+    _key: string;
+    code: string;
+    language?: string;
+    filename?: string;
+  };
+}
+
+type CodeLang = NonNullable<ComponentProps<typeof Code>["lang"]>;
+
+const { node } = Astro.props;
+
+if (!node?.code) {
+  return null;
+}
+
+const { code, language, filename } = node;
+const lang = (language || "plaintext") as CodeLang;
+const label = filename || (language ? `Code: ${language}` : "Code");
+---
+
+<figure class="not-prose my-6 overflow-hidden rounded-lg">
+  {
+    filename && (
+      <figcaption class="bg-[#2d2d2d] px-4 py-2 font-mono text-xs text-gray-300">
+        {filename}
+      </figcaption>
+    )
+  }
+  <Code
+    code={code}
+    lang={lang}
+    themes={{
+      light: "catppuccin-latte",
+      dark: "catppuccin-mocha",
+    }}
+    tabindex={0}
+    role="region"
+    aria-label={label}
+    class:list={["overflow-x-auto p-4 text-sm", filename && "rounded-t-none"]}
+  />
+</figure>

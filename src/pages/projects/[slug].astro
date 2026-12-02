@@ -6,6 +6,7 @@ import {
   getSiteSettings,
 } from "emdash";
 import { Image, PortableText } from "emdash/ui";
+import CodeBlock from "../../components/CodeBlock.astro";
 import Base from "../../layouts/Base.astro";
 import Tags from "../../components/Tags.astro";
 import { resolveBlogSiteIdentity } from "../../utils/site-identity";
@@ -141,7 +142,10 @@ const tags = project.data.terms?.project_tags ?? [];
       </dl>
 
       <div class="prose prose-lg dark:prose-invert" data-post-content>
-        <PortableText value={project.data.content} />
+        <PortableText
+          value={project.data.content}
+          components={{ type: { code: CodeBlock } }}
+        />
       </div>
     </div>
   </article>

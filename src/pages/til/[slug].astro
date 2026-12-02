@@ -6,6 +6,7 @@ import {
   getSiteSettings,
 } from "emdash";
 import { PortableText } from "emdash/ui";
+import CodeBlock from "../../components/CodeBlock.astro";
 import Base from "../../layouts/Base.astro";
 import { resolveBlogSiteIdentity } from "../../utils/site-identity";
 import { ArrowLeftIcon } from "@heroicons/react/24/solid";
@@ -84,7 +85,10 @@ const seo = getSeoMeta(project, {
 
     <div class="container justify-center mx-auto py-8 px-4">
       <div class="prose prose-lg dark:prose-invert" data-post-content>
-        <PortableText value={project.data.content} />
+        <PortableText
+          value={project.data.content}
+          components={{ type: { code: CodeBlock } }}
+        />
       </div>
     </div>
   </article>

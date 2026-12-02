@@ -9,6 +9,7 @@ import {
 } from "emdash";
 import { Image, PortableText } from "emdash/ui";
 import Base from "../../layouts/Base.astro";
+import CodeBlock from "../../components/CodeBlock.astro";
 import Tags from "../../components/Tags.astro";
 import PostCard from "../../components/PostCard.astro";
 import SectionHeader from "../../components/SectionHeader.astro";
@@ -186,7 +187,10 @@ const hasHeadings = (post.data.content ?? []).some(
       </dl>
 
       <div class="prose prose-lg dark:prose-invert" data-post-content>
-        <PortableText value={post.data.content} />
+        <PortableText
+          value={post.data.content}
+          components={{ type: { code: CodeBlock } }}
+        />
       </div>
     </div>
   </article>
