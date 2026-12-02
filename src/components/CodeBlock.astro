@@ -30,20 +30,15 @@ const label = filename || (language ? `Code: ${language}` : "Code");
 ---
 
 <figure class="not-prose my-6 overflow-hidden rounded-lg">
-  {
-    filename && (
-      <figcaption class="bg-[#2d2d2d] px-4 py-2 font-mono text-xs text-gray-300">
-        {filename}
-      </figcaption>
-    )
-  }
+  {filename && (
+    <figcaption class="bg-[#2d2d2d] px-4 py-2 font-mono text-xs text-gray-300">
+      {filename}
+    </figcaption>
+  )}
   <Code
     code={code}
     lang={lang}
-    themes={{
-      light: "catppuccin-latte",
-      dark: "catppuccin-mocha",
-    }}
+    theme="catppuccin-mocha"
     tabindex={0}
     role="region"
     aria-label={label}
