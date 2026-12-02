@@ -186,7 +186,10 @@ const hasHeadings = (post.data.content ?? []).some(
         </div>
       </dl>
 
-      <div class="prose prose-lg dark:prose-invert" data-post-content>
+      <div
+        class="prose md:prose-lg prose-base dark:prose-invert"
+        data-post-content
+      >
         <PortableText
           value={post.data.content}
           components={{ type: { code: CodeBlock } }}

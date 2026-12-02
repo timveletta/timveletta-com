@@ -141,7 +141,10 @@ const tags = project.data.terms?.project_tags ?? [];
         )}
       </dl>
 
-      <div class="prose prose-lg dark:prose-invert" data-post-content>
+      <div
+        class="prose md:prose-lg prose-base dark:prose-invert"
+        data-post-content
+      >
         <PortableText
           value={project.data.content}
           components={{ type: { code: CodeBlock } }}

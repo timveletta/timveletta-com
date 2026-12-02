@@ -84,7 +84,10 @@ const seo = getSeoMeta(project, {
     </header>
 
     <div class="container justify-center mx-auto py-8 px-4">
-      <div class="prose prose-lg dark:prose-invert" data-post-content>
+      <div
+        class="prose md:prose-lg prose-base dark:prose-invert"
+        data-post-content
+      >
         <PortableText
           value={project.data.content}
           components={{ type: { code: CodeBlock } }}
