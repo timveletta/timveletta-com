@@ -66,7 +66,7 @@ const seo = getSeoMeta(project, {
   type="article"
   content={{ collection: "til", id: project.data.id, slug }}
 >
-  <article class="container mx-auto px-4 py-24">
+  <article class="max-w-prose mx-auto px-4 py-24">
     <header class="flex flex-col gap-6 my-6">
       <a
         href="javascript:history.back()"
@@ -83,7 +83,7 @@ const seo = getSeoMeta(project, {
       </h1>
     </header>
 
-    <div class="container justify-center mx-auto py-8 px-4">
+    <div class="max-w-prose justify-center mx-auto py-8 px-4">
       <div
         class="prose md:prose-lg prose-base dark:prose-invert"
         data-post-content
